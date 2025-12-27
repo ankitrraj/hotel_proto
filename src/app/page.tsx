@@ -1,65 +1,118 @@
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
+import { Card } from '@/components/ui/Card';
 
 export default function Home() {
+  const features = [
+    {
+      title: 'Hotel Booking',
+      description: 'Comfortable rooms with modern amenities',
+      icon: '🛏️',
+      href: '/hotel',
+      color: 'from-emerald-500 to-emerald-700',
+    },
+    {
+      title: 'Restaurant Menu',
+      description: 'Authentic flavors and delicious cuisine',
+      icon: '🍽️',
+      href: '/restaurant',
+      color: 'from-amber-500 to-amber-700',
+    },
+    {
+      title: 'Admin Dashboard',
+      description: 'Manage bookings and orders',
+      icon: '📊',
+      href: '/admin',
+      color: 'from-blue-500 to-blue-700',
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="min-h-screen bg-gradient-to-b from-[var(--cream-bg)] to-white">
+      {/* Hero Section */}
+      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/20 z-10" />
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/image.png"
+          alt="Milan Hotel & Restaurant"
+          fill
+          className="object-cover"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="relative z-20 text-center px-4">
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg" style={{ fontFamily: 'Playfair Display, serif' }}>
+            Milan Hotel & Restaurant
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl md:text-2xl text-white/95 mb-2 drop-shadow-md">
+            Reengus
+          </p>
+          <p className="text-lg md:text-xl text-white/90 drop-shadow-md">
+            Experience Comfort & Authentic Flavors
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="container mx-auto px-4 py-12 md:py-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-[var(--primary-text)]">
+          Our Services
+        </h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+          {features.map((feature) => (
+            <Link key={feature.href} href={feature.href}>
+              <Card hover className="h-full">
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${feature.color} flex items-center justify-center text-4xl shadow-lg`}>
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--primary-text)]">
+                    {feature.title}
+                  </h3>
+                  <p className="text-[var(--secondary-text)] text-lg">
+                    {feature.description}
+                  </p>
+                  <div className="pt-4">
+                    <span className="inline-flex items-center text-[var(--primary-red)] font-semibold hover:text-[var(--dark-maroon)] transition-colors">
+                      Explore →
+                    </span>
+                  </div>
+                </div>
+              </Card>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* About Section */}
+      <section className="bg-[var(--light-pink)] py-12 md:py-16">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[var(--primary-text)]">
+            Welcome to Milan Hotel & Restaurant
+          </h2>
+          <p className="text-lg md:text-xl text-[var(--secondary-text)] leading-relaxed mb-6">
+            Located in the heart of Reengus, we offer a perfect blend of comfortable accommodation 
+            and authentic North Indian cuisine. Our hotel provides modern amenities while our restaurant 
+            serves delicious traditional dishes prepared with love and care.
+          </p>
+          <p className="text-lg text-[var(--secondary-text)]">
+            Whether you're here for business or leisure, we ensure a memorable experience with our 
+            warm hospitality and excellent service.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[var(--dark-maroon)] text-white py-8">
+        <div className="container mx-auto px-4 text-center">
+          <h3 className="text-2xl font-bold mb-4">Milan Hotel & Restaurant</h3>
+          <p className="text-white/80 mb-2">Reengus, Rajasthan</p>
+          <p className="text-white/80">Experience Comfort & Authentic Flavors</p>
+          <div className="mt-6 text-sm text-white/60">
+            © 2025 Milan Hotel & Restaurant. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
